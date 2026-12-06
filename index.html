@@ -1,0 +1,41 @@
+!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GigaPub Ad</title>
+  <script src="https://ad.gigapub.tech/script?id=9527"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 520px; margin: 40px auto; padding: 20px; text-align: center; }
+    button { padding: 14px 22px; font-size: 17px; border: 0; border-radius: 10px; background: #1677d2; color: white; }
+    #status { margin-top: 18px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <h2>বিজ্ঞাপন দেখুন</h2>
+  <p>বিজ্ঞাপন দেখতে নিচের বাটনে চাপ দিন।</p>
+  <button id="show-ad" type="button">বিজ্ঞাপন দেখুন</button>
+  <p id="status" role="status">প্রস্তুত</p>
+
+  <script>
+    const button = document.getElementById('show-ad');
+    const status = document.getElementById('status');
+
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      status.textContent = 'বিজ্ঞাপন লোড হচ্ছে...';
+      try {
+        await window.showGiga();
+        status.textContent = 'বিজ্ঞাপন দেখানো সম্পন্ন হয়েছে।';
+        // এখানে এখনো কোনো ইউজার রিওয়ার্ড যোগ করা হচ্ছে না।
+        // রিওয়ার্ড দিতে হলে নিরাপদ সার্ভার-সাইড যাচাই/ব্যাকএন্ড প্রয়োজন।
+      } catch (error) {
+        status.textContent = 'বিজ্ঞাপন দেখানো যায়নি। আবার চেষ্টা করুন।';
+        console.error(error);
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
